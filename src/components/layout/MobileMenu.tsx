@@ -20,7 +20,6 @@ interface CategoryItem {
   href: string;
 }
 
-// Get all focusable elements within a container
 const getFocusableElements = (container: HTMLElement): HTMLElement[] => {
   const focusableSelectors = [
     'button:not([disabled])',
@@ -44,38 +43,30 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const categories: CategoryItem[] = [
-    { id: 'edit-annotate', labelKey: 'editAnnotate', href: `/${locale}/tools?category=edit-annotate` },
-    { id: 'convert-to-pdf', labelKey: 'convertToPdf', href: `/${locale}/tools?category=convert-to-pdf` },
-    { id: 'convert-from-pdf', labelKey: 'convertFromPdf', href: `/${locale}/tools?category=convert-from-pdf` },
-    { id: 'organize-manage', labelKey: 'organizeManage', href: `/${locale}/tools?category=organize-manage` },
-    { id: 'optimize-repair', labelKey: 'optimizeRepair', href: `/${locale}/tools?category=optimize-repair` },
-    { id: 'secure-pdf', labelKey: 'securePdf', href: `/${locale}/tools?category=secure-pdf` },
+    { id: 'edit-annotate', labelKey: 'editAnnotate', href: `/tools?category=edit-annotate` },
+    { id: 'convert-to-pdf', labelKey: 'convertToPdf', href: `/tools?category=convert-to-pdf` },
+    { id: 'convert-from-pdf', labelKey: 'convertFromPdf', href: `/tools?category=convert-from-pdf` },
+    { id: 'organize-manage', labelKey: 'organizeManage', href: `/tools?category=organize-manage` },
+    { id: 'optimize-repair', labelKey: 'optimizeRepair', href: `/tools?category=optimize-repair` },
+    { id: 'secure-pdf', labelKey: 'securePdf', href: `/tools?category=secure-pdf` },
   ];
 
   const mainNavItems = [
-    { href: `/${locale}`, label: tCommon('navigation.home') },
-    { href: `/${locale}/tools`, label: tCommon('navigation.tools'), hasSubmenu: true },
-    { href: `/${locale}/about`, label: tCommon('navigation.about') },
-    { href: `/${locale}/faq`, label: tCommon('navigation.faq') },
-    { href: `/${locale}/privacy`, label: tCommon('navigation.privacy') },
-    { href: `/${locale}/contact`, label: tCommon('navigation.contact') },
+    { href: `/`, label: tCommon('navigation.home') },
+    { href: `/tools`, label: tCommon('navigation.tools'), hasSubmenu: true },
+    { href: `/about`, label: tCommon('navigation.about') },
+    { href: `/faq`, label: tCommon('navigation.faq') },
+    { href: `/privacy`, label: tCommon('navigation.privacy') },
+    { href: `/contact`, label: tCommon('navigation.contact') },
   ];
 
-  // Focus trap and escape key handling
   useEffect(() => {
     if (isOpen) {
-      // Store the currently focused element
       previousActiveElement.current = document.activeElement as HTMLElement;
-      
-      // Focus the close button when menu opens
       closeButtonRef.current?.focus();
-      
-      // Prevent body scroll
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
-      
-      // Restore focus to the previously focused element
       if (previousActiveElement.current) {
         previousActiveElement.current.focus();
       }
@@ -86,7 +77,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
     };
   }, [isOpen]);
 
-  // Handle keyboard navigation with focus trap
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!isOpen) return;
@@ -96,20 +86,17 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
         return;
       }
 
-      // Focus trap - Tab key handling
       if (event.key === 'Tab' && menuRef.current) {
         const focusableElements = getFocusableElements(menuRef.current);
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
 
         if (event.shiftKey) {
-          // Shift + Tab
           if (document.activeElement === firstElement) {
             event.preventDefault();
             lastElement?.focus();
           }
         } else {
-          // Tab
           if (document.activeElement === lastElement) {
             event.preventDefault();
             firstElement?.focus();
@@ -122,22 +109,20 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Touch gesture handling for swipe to close
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     setTouchStart(e.touches[0].clientX);
   }, []);
 
   const handleTouchEnd = useCallback((e: React.TouchEvent) => {
     if (touchStart === null) return;
-    
+
     const touchEnd = e.changedTouches[0].clientX;
     const diff = touchStart - touchEnd;
-    
-    // Swipe left to close (for LTR) - threshold of 100px
+
     if (diff > 100) {
       onClose();
     }
-    
+
     setTouchStart(null);
   }, [touchStart, onClose]);
 
@@ -154,29 +139,26 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/50 z-40 md:hidden"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Slide-in Menu */}
       <div
         ref={menuRef}
         className={`
-          fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-[hsl(var(--color-background))] 
+          fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-[hsl(var(--color-background))]
           shadow-xl z-50 md:hidden
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile navigation menu"
+        aria-label="移动端导航菜单"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[hsl(var(--color-border))]">
           <span className="text-lg font-bold text-[hsl(var(--color-primary))]">
             {tCommon('brand')}
@@ -192,8 +174,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
           </Button>
         </div>
 
-        {/* Navigation */}
-        <nav className="p-4 overflow-y-auto h-[calc(100%-64px)]" aria-label="Mobile navigation">
+        <nav className="p-4 overflow-y-auto h-[calc(100%-64px)]" aria-label="移动端导航">
           <ul className="flex flex-col gap-1">
             {mainNavItems.map((item) => (
               <li key={item.href}>
@@ -211,8 +192,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       )}
                     </button>
-                    
-                    {/* Submenu */}
+
                     {expandedCategory === 'tools' && (
                       <ul className="ml-4 mt-1 border-l-2 border-[hsl(var(--color-border))]">
                         <li>
@@ -221,7 +201,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, locale 
                             className="block px-4 py-2 text-sm text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-muted))] rounded-[var(--radius-md)] transition-colors"
                             onClick={handleLinkClick}
                           >
-                            All Tools
+                            所有工具
                           </Link>
                         </li>
                         {categories.map((category) => (

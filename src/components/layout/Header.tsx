@@ -31,7 +31,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
-  // Load localized tool content on mount
   useEffect(() => {
     const allTools = getAllTools();
     const contentMap: Record<string, { title: string; description: string }> = {};
@@ -49,7 +48,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     setLocalizedTools(contentMap);
   }, [locale]);
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
@@ -58,11 +56,10 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Handle search query changes
   useEffect(() => {
     if (searchQuery.trim()) {
-      const results = searchTools(searchQuery, localizedTools); // Pass localized content
-      setSearchResults(results.slice(0, 8)); // Limit to 8 results
+      const results = searchTools(searchQuery, localizedTools);
+      setSearchResults(results.slice(0, 8));
       setSelectedIndex(-1);
     } else {
       setSearchResults([]);
@@ -70,7 +67,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     }
   }, [searchQuery, localizedTools]);
 
-  // Close search when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
@@ -86,7 +82,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     }
   }, [isSearchOpen]);
 
-  // Handle keyboard navigation
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -109,11 +104,11 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   }, [searchResults, selectedIndex]);
 
   const navigateToTool = useCallback((slug: string) => {
-    router.push(`/${locale}/tools/${slug}`);
+    router.push(`/tools/${slug}`);
     setIsSearchOpen(false);
     setSearchQuery('');
     setSearchResults([]);
-  }, [locale, router]);
+  }, [router]);
 
   const handleSearchToggle = useCallback(() => {
     setIsSearchOpen((prev) => !prev);
@@ -125,7 +120,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     }
   }, [isSearchOpen]);
 
-  // Keyboard shortcut for search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -142,7 +136,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     setIsMobileMenuOpen((prev) => !prev);
   }, []);
 
-  // Get tool icon based on category
   const getToolIcon = (category: string) => {
     const icons: Record<string, string> = {
       'edit-annotate': '✏️',
@@ -156,11 +149,11 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   };
 
   const navItems = [
-    { href: `/${locale}`, label: t('navigation.home') },
-    { href: `/${locale}/tools`, label: t('navigation.tools') },
-    { href: `/${locale}/workflow`, label: t('navigation.workflow') || 'Workflow' },
-    { href: `/${locale}/about`, label: t('navigation.about') },
-    { href: `/${locale}/faq`, label: t('navigation.faq') },
+    { href: `/`, label: t('navigation.home') },
+    { href: `/tools`, label: t('navigation.tools') },
+    { href: `/workflow`, label: t('navigation.workflow') || '工作流' },
+    { href: `/about`, label: t('navigation.about') },
+    { href: `/faq`, label: t('navigation.faq') },
   ];
 
   return (
@@ -173,10 +166,9 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
     >
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo and Brand */}
           <div className="flex flex-1 items-center gap-2">
             <Link
-              href={`/${locale}`}
+              href={`/`}
               className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
@@ -200,12 +192,11 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
           <nav
             className={`hidden md:flex items-center gap-1 rounded-full border border-[hsl(var(--color-border))/0.4] bg-[hsl(var(--color-background))/0.5] p-1.5 backdrop-blur-sm shadow-sm transition-all duration-300 ${isSearchOpen ? 'opacity-0 translate-y-[-10px] pointer-events-none' : 'opacity-100 translate-y-0'
               }`}
             role="navigation"
-            aria-label="Main navigation"
+            aria-label="主导航"
           >
             {navItems.map((item) => (
               <Link
@@ -218,9 +209,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             ))}
           </nav>
 
-          {/* Right side actions */}
           <div className="flex flex-1 items-center justify-end gap-3">
-            {/* Search */}
             {showSearch && (
               <div className="relative" ref={searchContainerRef}>
                 {isSearchOpen ? (
@@ -233,22 +222,21 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={handleKeyDown}
-                        placeholder={t('search.placeholder') || 'Search tools...'}
+                        placeholder={t('search.placeholder') || '搜索工具...'}
                         className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] shadow-lg focus:outline-none focus:ring-2 focus:ring-[hsl(var(--color-primary))]"
-                        aria-label="Search tools"
+                        aria-label="搜索工具"
                         autoComplete="off"
                       />
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={handleSearchToggle}
-                        aria-label="Close search"
+                        aria-label="关闭搜索"
                         className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0 hover:bg-transparent"
                       >
                         <X className="h-4 w-4 text-[hsl(var(--color-muted-foreground))]" aria-hidden="true" />
                       </Button>
 
-                      {/* Search Results Dropdown */}
                       {searchResults.length > 0 && (
                         <div className="absolute top-full left-0 right-0 mt-2 bg-[hsl(var(--color-background))] border border-[hsl(var(--color-border))] rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 max-h-[60vh] overflow-y-auto">
                           <ul className="py-2" role="listbox">
@@ -295,7 +283,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                     variant="ghost"
                     size="sm"
                     onClick={handleSearchToggle}
-                    aria-label="Open search"
+                    aria-label="打开搜索"
                     className="relative text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))]"
                   >
                     <Search className="h-5 w-5" aria-hidden="true" />
@@ -305,41 +293,34 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
               </div>
             )}
 
-            {/* Recent Files Dropdown */}
             <RecentFilesDropdown
               locale={locale}
               translations={{
-                title: t('recentFiles.title') || 'Recent Files',
-                empty: t('recentFiles.empty') || 'No recent files',
-                clearAll: t('recentFiles.clearAll') || 'Clear all',
-                processedWith: t('recentFiles.processedWith') || 'Processed with',
+                title: t('recentFiles.title') || '最近文件',
+                empty: t('recentFiles.empty') || '没有最近文件',
+                clearAll: t('recentFiles.clearAll') || '清除全部',
+                processedWith: t('recentFiles.processedWith') || '已使用',
               }}
             />
 
-            {/* GitHub Repository Link */}
             <a
               href="https://github.com/PDFCraftTool/pdfcraft"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:flex items-center justify-center h-9 w-9 rounded-lg text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))/0.5] transition-all"
-              aria-label="GitHub Repository"
+              aria-label="GitHub 仓库"
             >
               <Github className="h-5 w-5" aria-hidden="true" />
             </a>
 
-            {/* Theme Toggle */}
             <ThemeToggle />
 
-            {/* Language Selector placeholder */}
-            <div id="language-selector-slot" />
-
-            {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
               size="sm"
               className="md:hidden"
               onClick={handleMobileMenuToggle}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isMobileMenuOpen ? '关闭菜单' : '打开菜单'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
             >
@@ -352,13 +333,12 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <nav
             id="mobile-menu"
             className="md:hidden py-4 border-t border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] backdrop-blur-xl shadow-lg"
             role="navigation"
-            aria-label="Mobile navigation"
+            aria-label="移动端导航"
           >
             <ul className="flex flex-col gap-2 p-2">
               {navItems.map((item) => (
@@ -372,7 +352,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                   </Link>
                 </li>
               ))}
-              {/* GitHub Link in Mobile Menu */}
               <li>
                 <a
                   href="https://github.com/PDFCraftTool/pdfcraft"

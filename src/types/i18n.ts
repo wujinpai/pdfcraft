@@ -1,11 +1,5 @@
-/**
- * Supported locales
- */
-export type Locale = 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'zh' | 'zh-TW' | 'pt' | 'ar' | 'it' | 'id' | 'vi' | 'ro';
+export type Locale = 'zh';
 
-/**
- * Locale configuration
- */
 export interface LocaleConfig {
   code: Locale;
   name: string;
@@ -14,9 +8,6 @@ export interface LocaleConfig {
   dateFormat: string;
 }
 
-/**
- * Common translation messages
- */
 export interface CommonMessages {
   brand: string;
   tagline: string;
@@ -44,9 +35,6 @@ export interface CommonMessages {
   };
 }
 
-/**
- * Error messages
- */
 export interface ErrorMessages {
   fileTooLarge: string;
   fileTypeInvalid: string;

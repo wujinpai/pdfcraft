@@ -150,7 +150,6 @@ describe('SEO Property Tests', () => {
             
             // Check canonical URL
             expect(metadata.alternates?.canonical).toBeTruthy();
-            expect(metadata.alternates?.canonical).toContain(locale);
             
             // Check alternate language URLs
             expect(metadata.alternates?.languages).toBeDefined();
@@ -159,7 +158,6 @@ describe('SEO Property Tests', () => {
             // All locales should be present
             for (const loc of locales) {
               expect(languages[loc]).toBeTruthy();
-              expect(languages[loc]).toContain(loc);
             }
             
             // x-default should be present
@@ -221,7 +219,6 @@ describe('SEO Property Tests', () => {
             expect(schema.name).toBeTruthy();
             expect(schema.description).toBeTruthy();
             expect(schema.url).toContain(tool.slug);
-            expect(schema.url).toContain(locale);
             expect(schema.applicationCategory).toBe('UtilitiesApplication');
             expect(schema.operatingSystem).toBe('Web Browser');
             expect(schema.offers).toBeDefined();
@@ -318,8 +315,8 @@ describe('SEO Property Tests', () => {
             const content = createMockToolContent(tool);
             const schema = generateSoftwareApplicationSchema(tool, content, locale);
             
-            // URL should contain the locale
-            expect(schema.url).toContain(`/${locale}/`);
+            // URL should contain the tools path
+            expect(schema.url).toContain('/tools/');
             
             // URL should contain the tool slug
             expect(schema.url).toContain(`/tools/${tool.slug}`);

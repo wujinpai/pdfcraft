@@ -11,7 +11,6 @@ import {
   getTranslationWithFallback,
   mergeWithFallback,
   getLocalizedPath,
-  isValidLocale,
 } from '@/lib/i18n';
 import enMessages from '../../../messages/en.json';
 import jaMessages from '../../../messages/ja.json';
@@ -208,15 +207,13 @@ describe('i18n Property Tests', () => {
    * **Feature: nextjs-pdf-toolkit, Property 5: URL Locale Prefix**
    * **Validates: Requirements 3.4**
    * 
-   * For any page path and any supported locale, the generated URL 
-   * SHALL contain the locale code as a prefix segment (e.g., /en/, /ja/, /ar/).
+   * With localePrefix: 'as-needed' and only Chinese support,
+   * generated URLs SHALL NOT contain the locale code as a prefix segment.
    */
-  it('Property 5: generated URLs contain locale prefix', () => {
-    // Generate valid path segments (alphanumeric, hyphens, no leading/trailing slashes in segment)
+  it('Property 5: generated URLs do not contain locale prefix', () => {
     const pathSegmentArb = fc.stringMatching(/^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$/)
       .filter(s => s.length > 0 && s.length <= 30);
 
-    // Generate paths with 0-3 segments
     const pathArb = fc.array(pathSegmentArb, { minLength: 0, maxLength: 3 })
       .map(segments => segments.length > 0 ? '/' + segments.join('/') : '/');
 
@@ -227,13 +224,7 @@ describe('i18n Property Tests', () => {
         (locale, path) => {
           const localizedPath = getLocalizedPath(path, locale);
 
-          // The localized path should start with the locale prefix
-          expect(localizedPath).toMatch(new RegExp(`^/${locale}(/|$)`));
-
-          // The locale prefix should be a valid locale
-          const extractedLocale = localizedPath.split('/')[1];
-          expect(isValidLocale(extractedLocale)).toBe(true);
-          expect(extractedLocale).toBe(locale);
+          expect(localizedPath).not.toMatch(new RegExp(`^/${locale}(/|$)`));
 
           return true;
         }
@@ -246,8 +237,8 @@ describe('i18n Property Tests', () => {
    * **Feature: nextjs-pdf-toolkit, Property 5: URL Locale Prefix Replacement**
    * **Validates: Requirements 3.4**
    * 
-   * For any path that already has a locale prefix, generating a localized path
-   * with a different locale SHALL replace the old locale with the new one.
+   * With localePrefix: 'as-needed', locale prefix replacement
+   * SHALL produce URLs without any locale prefix.
    */
   it('Property 5: locale prefix replacement works correctly', () => {
     fc.assert(
@@ -256,23 +247,12 @@ describe('i18n Property Tests', () => {
         fc.constantFrom(...locales),
         fc.constantFrom('/tools/merge-pdf', '/about', '/faq', '/privacy', '/'),
         (originalLocale, newLocale, basePath) => {
-          // Create a path with the original locale
           const pathWithLocale = `/${originalLocale}${basePath === '/' ? '' : basePath}`;
 
-          // Generate localized path with new locale
           const result = getLocalizedPath(pathWithLocale, newLocale);
 
-          // Result should have the new locale prefix
-          expect(result).toMatch(new RegExp(`^/${newLocale}(/|$)`));
-
-          // Result should not contain the original locale (unless it's the same)
-          if (originalLocale !== newLocale) {
-            // The path should not have double locale prefixes
-            const segments = result.split('/').filter(Boolean);
-            const localeSegments = segments.filter(s => isValidLocale(s));
-            expect(localeSegments.length).toBe(1);
-            expect(localeSegments[0]).toBe(newLocale);
-          }
+          expect(result).not.toMatch(new RegExp(`^/${originalLocale}(/|$)`));
+          expect(result).not.toMatch(new RegExp(`^/${newLocale}(/|$)`));
 
           return true;
         }
@@ -282,21 +262,20 @@ describe('i18n Property Tests', () => {
   });
 
   /**
-   * **Feature: nextjs-pdf-toolkit, Property 5: All Locales Produce Valid Prefixed URLs**
+   * **Feature: nextjs-pdf-toolkit, Property 5: All Locales Produce Valid URLs Without Prefix**
    * **Validates: Requirements 3.4**
    * 
    * For any supported locale, generating a URL for the root path
-   * SHALL produce a URL with that locale as the first path segment.
+   * SHALL produce a URL without the locale as a path segment.
    */
-  it('Property 5: all locales produce valid prefixed URLs for root', () => {
+  it('Property 5: all locales produce valid URLs for root without locale prefix', () => {
     fc.assert(
       fc.property(
         fc.constantFrom(...SUPPORTED_LOCALES),
         (locale) => {
           const localizedPath = getLocalizedPath('/', locale);
 
-          // Should be exactly /{locale}/
-          expect(localizedPath).toBe(`/${locale}/`);
+          expect(localizedPath).toBe('/');
 
           return true;
         }

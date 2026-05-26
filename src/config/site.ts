@@ -1,9 +1,6 @@
-/**
- * Site configuration
- */
 export const siteConfig = {
   name: 'PDFCraft',
-  description: 'Professional PDF Tools - Free, Private & Browser-Based. Merge, split, compress, convert, and edit PDF files online without uploading to servers.',
+  description: '专业 PDF 工具 - 免费、私密、基于浏览器。在线合并、拆分、压缩、转换和编辑 PDF 文件，无需上传到服务器。',
   url: 'https://pdfcraft.devtoolcafe.com',
   ogImage: '/images/og-image.png',
   links: {
@@ -12,39 +9,35 @@ export const siteConfig = {
   },
   creator: 'PDFCraft Team',
   keywords: [
-    'PDF tools',
-    'PDF editor',
-    'merge PDF',
-    'split PDF',
-    'compress PDF',
-    'convert PDF',
-    'free PDF tools',
-    'online PDF editor',
-    'browser-based PDF',
-    'private PDF processing',
+    'PDF工具',
+    'PDF编辑器',
+    '合并PDF',
+    '拆分PDF',
+    '压缩PDF',
+    '转换PDF',
+    '免费PDF工具',
+    '在线PDF编辑器',
+    '浏览器PDF处理',
+    '私密PDF处理',
   ],
-  // SEO-related settings
   seo: {
     titleTemplate: '%s | PDFCraft',
-    defaultTitle: 'PDFCraft - Professional PDF Tools',
+    defaultTitle: 'PDFCraft - 专业 PDF 工具',
     twitterHandle: '@pdfcraft',
-    locale: 'en_US',
+    locale: 'zh_CN',
   },
 };
 
-/**
- * Navigation configuration
- */
 export const navConfig = {
   mainNav: [
-    { title: 'Home', href: '/' },
-    { title: 'Tools', href: '/tools' },
-    { title: 'About', href: '/about' },
-    { title: 'FAQ', href: '/faq' },
+    { title: '首页', href: '/' },
+    { title: '工具', href: '/tools' },
+    { title: '关于', href: '/about' },
+    { title: '常见问题', href: '/faq' },
   ],
   footerNav: [
-    { title: 'Privacy', href: '/privacy' },
-    { title: 'Terms', href: '/terms' },
-    { title: 'Contact', href: '/contact' },
+    { title: '隐私政策', href: '/privacy' },
+    { title: '服务条款', href: '/terms' },
+    { title: '联系我们', href: '/contact' },
   ],
 };

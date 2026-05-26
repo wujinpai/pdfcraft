@@ -11,7 +11,7 @@ interface ErrorPageProps {
 
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
-    logger.error('Page error:', error);
+    logger.error('页面错误:', error);
   }, [error]);
 
   return (
@@ -20,17 +20,17 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         <div className="mx-auto w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
           <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
         </div>
-        
+
         <div className="space-y-2">
           <h1 className="text-2xl font-bold text-[hsl(var(--color-foreground))]">
-            Something went wrong
+            出错了
           </h1>
           <p className="text-[hsl(var(--color-muted-foreground))]">
-            An unexpected error occurred. Please try again.
+            发生了意外错误，请重试。
           </p>
           {error.digest && (
             <p className="text-xs text-[hsl(var(--color-muted-foreground))] font-mono">
-              Error ID: {error.digest}
+              错误 ID: {error.digest}
             </p>
           )}
         </div>
@@ -41,14 +41,14 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[hsl(var(--color-primary))] text-[hsl(var(--color-primary-foreground))] font-medium hover:opacity-90 transition-opacity cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
-            Try again
+            重试
           </button>
           <button
             onClick={() => window.location.href = '/'}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[hsl(var(--color-secondary))] text-[hsl(var(--color-secondary-foreground))] font-medium hover:opacity-90 transition-opacity cursor-pointer"
           >
             <Home className="w-4 h-4" />
-            Go home
+            返回首页
           </button>
         </div>
       </div>

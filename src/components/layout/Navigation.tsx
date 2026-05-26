@@ -27,22 +27,21 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
   const menuItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   const categories: CategoryItem[] = [
-    { id: 'edit-annotate', labelKey: 'editAnnotate', href: `/${locale}/tools?category=edit-annotate` },
-    { id: 'convert-to-pdf', labelKey: 'convertToPdf', href: `/${locale}/tools?category=convert-to-pdf` },
-    { id: 'convert-from-pdf', labelKey: 'convertFromPdf', href: `/${locale}/tools?category=convert-from-pdf` },
-    { id: 'organize-manage', labelKey: 'organizeManage', href: `/${locale}/tools?category=organize-manage` },
-    { id: 'optimize-repair', labelKey: 'optimizeRepair', href: `/${locale}/tools?category=optimize-repair` },
-    { id: 'secure-pdf', labelKey: 'securePdf', href: `/${locale}/tools?category=secure-pdf` },
+    { id: 'edit-annotate', labelKey: 'editAnnotate', href: `/tools?category=edit-annotate` },
+    { id: 'convert-to-pdf', labelKey: 'convertToPdf', href: `/tools?category=convert-to-pdf` },
+    { id: 'convert-from-pdf', labelKey: 'convertFromPdf', href: `/tools?category=convert-from-pdf` },
+    { id: 'organize-manage', labelKey: 'organizeManage', href: `/tools?category=organize-manage` },
+    { id: 'optimize-repair', labelKey: 'optimizeRepair', href: `/tools?category=optimize-repair` },
+    { id: 'secure-pdf', labelKey: 'securePdf', href: `/tools?category=secure-pdf` },
   ];
 
   const mainNavItems = [
-    { href: `/${locale}`, label: tCommon('navigation.home') },
-    { href: `/${locale}/tools`, label: tCommon('navigation.tools'), hasDropdown: true },
-    { href: `/${locale}/about`, label: tCommon('navigation.about') },
-    { href: `/${locale}/faq`, label: tCommon('navigation.faq') },
+    { href: `/`, label: tCommon('navigation.home') },
+    { href: `/tools`, label: tCommon('navigation.tools'), hasDropdown: true },
+    { href: `/about`, label: tCommon('navigation.about') },
+    { href: `/faq`, label: tCommon('navigation.faq') },
   ];
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -55,7 +54,6 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Close dropdown on escape key
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -68,7 +66,6 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
     return () => document.removeEventListener('keydown', handleEscape);
   }, []);
 
-  // Focus menu item when focusedIndex changes
   useEffect(() => {
     if (focusedIndex >= 0 && menuItemRefs.current[focusedIndex]) {
       menuItemRefs.current[focusedIndex]?.focus();
@@ -130,17 +127,17 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
   }, [categories.length]);
 
   const isActive = (href: string) => {
-    if (href === `/${locale}`) {
-      return currentPath === `/${locale}` || currentPath === `/${locale}/`;
+    if (href === `/`) {
+      return currentPath === `/` || currentPath === `/`;
     }
     return currentPath.startsWith(href);
   };
 
   return (
-    <nav 
+    <nav
       className="hidden md:flex items-center gap-1"
       role="navigation"
-      aria-label="Main navigation"
+      aria-label="主导航"
       ref={dropdownRef}
     >
       {mainNavItems.map((item) => (
@@ -153,8 +150,8 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
                 className={`
                   flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-[var(--radius-md)]
                   transition-colors
-                  ${isActive(item.href) 
-                    ? 'text-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.1)]' 
+                  ${isActive(item.href)
+                    ? 'text-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.1)]'
                     : 'text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-muted))]'
                   }
                 `}
@@ -163,13 +160,12 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
                 aria-controls={`dropdown-${item.href}`}
               >
                 {item.label}
-                <ChevronDown 
+                <ChevronDown
                   className={`h-4 w-4 transition-transform ${openDropdown === item.href ? 'rotate-180' : ''}`}
                   aria-hidden="true"
                 />
               </button>
 
-              {/* Dropdown Menu */}
               {openDropdown === item.href && (
                 <div
                   id={`dropdown-${item.href}`}
@@ -203,8 +199,8 @@ export const Navigation: React.FC<NavigationProps> = ({ locale, currentPath }) =
               className={`
                 px-3 py-2 text-sm font-medium rounded-[var(--radius-md)]
                 transition-colors
-                ${isActive(item.href) 
-                  ? 'text-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.1)]' 
+                ${isActive(item.href)
+                  ? 'text-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.1)]'
                   : 'text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-muted))]'
                 }
               `}

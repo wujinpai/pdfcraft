@@ -1,14 +1,6 @@
-/**
- * Web App Manifest Generation
- * Configures PWA settings for the application
- * 
- * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/manifest
- */
-
 import { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 
-// Required for static export
 export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -51,24 +43,24 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: 'Merge PDF',
-        short_name: 'Merge',
-        description: 'Combine multiple PDF files',
-        url: '/en/tools/merge-pdf',
+        name: '合并 PDF',
+        short_name: '合并',
+        description: '合并多个 PDF 文件',
+        url: '/tools/merge-pdf',
         icons: [{ src: '/icons/merge.png', sizes: '96x96' }],
       },
       {
-        name: 'Split PDF',
-        short_name: 'Split',
-        description: 'Split PDF into multiple files',
-        url: '/en/tools/split-pdf',
+        name: '拆分 PDF',
+        short_name: '拆分',
+        description: '将 PDF 拆分为多个文件',
+        url: '/tools/split-pdf',
         icons: [{ src: '/icons/split.png', sizes: '96x96' }],
       },
       {
-        name: 'Compress PDF',
-        short_name: 'Compress',
-        description: 'Reduce PDF file size',
-        url: '/en/tools/compress-pdf',
+        name: '压缩 PDF',
+        short_name: '压缩',
+        description: '减小 PDF 文件大小',
+        url: '/tools/compress-pdf',
         icons: [{ src: '/icons/compress.png', sizes: '96x96' }],
       },
     ],
